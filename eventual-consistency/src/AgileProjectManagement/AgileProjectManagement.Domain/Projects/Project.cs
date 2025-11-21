@@ -2,10 +2,10 @@
 {
     public class Project
     {
-        public Guid Id { get; private set; }
+        public ProjectId Id { get; private set; }
         public string Name { get; }
 
-        public Project(Guid id, string name)
+        public Project(ProjectId id, string name)
         {
             Id = id;
             Name = name;
