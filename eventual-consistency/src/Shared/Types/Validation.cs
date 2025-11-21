@@ -9,6 +9,10 @@ namespace EventualConsistency.Shared.Types
         public static Validation<TError, TValue> Valid(TValue value) => new Validation<TError, TValue>(new List<TError>(), value, true);
         public static Validation<TError, TValue> Invalid(TError error) => new Validation<TError, TValue>(new List<TError> { error }, default!, false);
         public static Validation<TError, TValue> Invalid(List<TError> errors) => new Validation<TError, TValue>(errors, default!, false);
+        
+        public static implicit operator Validation<TError, TValue>(TValue value) => Validation<TError, TValue>.Valid(value);
+        public static implicit operator Validation<TError, TValue>(TError error) => Validation<TError, TValue>.Invalid(error);
+        public static implicit operator Validation<TError, TValue>(List<TError> errors) => Validation<TError, TValue>.Invalid(errors);
 
         public bool IsValid() => _isValid;
         public bool IsInvalid() => !_isValid;
@@ -41,20 +45,6 @@ namespace EventualConsistency.Shared.Types
                 return Validation<TError, TNewValue>.Invalid(_errors);
             }
             return Validation<TError, TNewValue>.Valid(mapper(_value));
-        }
-
-        public Validation<TError, TValue> Combine(Validation<TError, TValue> other)
-        {
-            if (IsValid() && other.IsValid())
-            {
-                return this;
-            }
-
-            var combinedErrors = new List<TError>();
-            if (IsInvalid()) combinedErrors.AddRange(_errors);
-            if (other.IsInvalid()) combinedErrors.AddRange(other._errors);
-
-            return Validation<TError, TValue>.Invalid(combinedErrors);
         }
 
         private Validation(List<TError> errors, TValue value, bool isValid)

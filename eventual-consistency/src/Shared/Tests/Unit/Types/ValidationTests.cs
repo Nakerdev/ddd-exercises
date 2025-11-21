@@ -21,6 +21,18 @@ namespace EventualConsistency.Shared.Tests.Unit.Test
         }
 
         [Test]
+        public void Creates_Validation_Implicitly_Type_With_Valid_Value()
+        {
+            Validation<string, int> validation = 42;
+
+            validation.IsValid().Should().BeTrue();
+            validation.IsInvalid().Should().BeFalse();
+            validation.Match(
+                onInvalid: errors => Assert.Fail("Expected a Valid value, but got Invalid."),
+                onValid: value => value.Should().Be(42));
+        }
+
+        [Test]
         public void Creates_Validation_Type_With_Errors()
         {
             var validation = Validation<string, int>.Invalid(new List<string> { "Error1", "Error2", "Error3" });
@@ -39,47 +51,29 @@ namespace EventualConsistency.Shared.Tests.Unit.Test
         }
 
         [Test]
-        public void Combines_Two_Valid_Validations()
+        public void Creates_Validation_Implicitly_Type_With_Single_Error()
         {
-            var validation1 = Validation<string, int>.Valid(42);
-            var validation2 = Validation<string, int>.Valid(99);
+            Validation<string, int> validation = "Error1";
 
-            var result = validation1.Combine(validation2);
-
-            result.IsValid().Should().BeTrue();
-            result.Match(
-                onInvalid: errors => Assert.Fail("Expected Valid, but got Invalid."),
-                onValid: value => value.Should().Be(42));
-        }
-
-        [Test]
-        public void Combines_Valid_And_Invalid_Validations()
-        {
-            var validation1 = Validation<string, int>.Valid(42);
-            var validation2 = Validation<string, int>.Invalid(new List<string> { "Error1" });
-
-            var result = validation1.Combine(validation2);
-
-            result.IsInvalid().Should().BeTrue();
-            result.Match(
+            validation.IsInvalid().Should().BeTrue();
+            validation.IsValid().Should().BeFalse();
+            validation.Match(
                 onInvalid: errors => 
                 {
                     errors.Should().HaveCount(1);
-                    errors[0].Should().Be("Error1");
+                    errors.Should().Contain("Error1");
                 },
-                onValid: value => Assert.Fail("Expected Invalid, but got Valid."));
+                onValid: value => Assert.Fail("Expected Invalid, but got a Valid value."));
         }
 
         [Test]
-        public void Combines_Two_Invalid_Validations_Accumulates_All_Errors()
+        public void Creates_Validation_Implicitly_Type_With_Errors()
         {
-            var validation1 = Validation<string, int>.Invalid(new List<string> { "Error1", "Error2" });
-            var validation2 = Validation<string, int>.Invalid(new List<string> { "Error3" });
+            Validation<string, int> validation = new List<string> { "Error1", "Error2", "Error3" };
 
-            var result = validation1.Combine(validation2);
-
-            result.IsInvalid().Should().BeTrue();
-            result.Match(
+            validation.IsInvalid().Should().BeTrue();
+            validation.IsValid().Should().BeFalse();
+            validation.Match(
                 onInvalid: errors => 
                 {
                     errors.Should().HaveCount(3);
@@ -87,7 +81,7 @@ namespace EventualConsistency.Shared.Tests.Unit.Test
                     errors.Should().Contain("Error2");
                     errors.Should().Contain("Error3");
                 },
-                onValid: value => Assert.Fail("Expected Invalid, but got Valid."));
+                onValid: value => Assert.Fail("Expected Invalid, but got a Valid value."));
         }
 
         [Test]
