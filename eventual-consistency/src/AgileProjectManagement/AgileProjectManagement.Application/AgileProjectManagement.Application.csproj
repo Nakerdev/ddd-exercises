@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\AgileProjectManagement.Domain\AgileProjectManagement.Domain.csproj" />
+    <ProjectReference Include="..\..\Shared\Types\Types.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
