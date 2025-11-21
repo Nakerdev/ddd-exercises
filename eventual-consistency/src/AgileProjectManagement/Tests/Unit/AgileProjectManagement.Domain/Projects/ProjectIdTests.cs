@@ -63,17 +63,12 @@ namespace EventualConsistency.AgileProjectManagement.Tests.Unit.Domain.Projects
             var projectId1 = ProjectId.Create("d290f1ee-6c54-4b01-90e6-d701748f0851");
             var projectId2 = ProjectId.Create("d290f1ee-6c54-4b01-90e6-d701748f0851");
 
-            projectId1.Match(
-                onLeft: _ => Assert.Fail("Expected a ProjectId, but got an error."),
-                onRight: id1 =>
-                {
-                    projectId2.Match(
-                        onLeft: _ => Assert.Fail("Expected a ProjectId, but got an error."),
-                        onRight: id2 =>
-                        {
-                            id1.Equals(id2).Should().BeTrue();
-                        });
-                });
+            var result = projectId1.Bind(id1 =>
+                projectId2.Map(id2 => id1.Equals(id2)));
+
+            result.Match(
+                onLeft: _ => Assert.Fail("Expected ProjectIds, but got errors."),
+                onRight: areEqual => areEqual.Should().BeTrue());
         }
 
         [Test]
@@ -82,17 +77,12 @@ namespace EventualConsistency.AgileProjectManagement.Tests.Unit.Domain.Projects
             var projectId1 = ProjectId.Create("d290f1ee-6c54-4b01-90e6-d701748f0851");
             var projectId2 = ProjectId.Create("99dee64f-ed55-4d24-aaa7-af4d1c9c9db8");
 
-            projectId1.Match(
-                onLeft: _ => Assert.Fail("Expected a ProjectId, but got an error."),
-                onRight: id1 =>
-                {
-                    projectId2.Match(
-                        onLeft: _ => Assert.Fail("Expected a ProjectId, but got an error."),
-                        onRight: id2 =>
-                        {
-                            id1.Equals(id2).Should().BeFalse();
-                        });
-                });
+            var result = projectId1.Bind(id1 =>
+                projectId2.Map(id2 => id1.Equals(id2)));
+
+            result.Match(
+                onLeft: _ => Assert.Fail("Expected ProjectIds, but got errors."),
+                onRight: areEqual => areEqual.Should().BeFalse());
         }
     }
 }

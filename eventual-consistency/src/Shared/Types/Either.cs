@@ -26,6 +26,24 @@ namespace EventualConsistency.Shared.Types
             }
         }
 
+        public Either<TLeft, TNewRight> Bind<TNewRight>(Func<TRight, Either<TLeft, TNewRight>> binder)
+        {
+            if (IsLeft())
+            {
+                return Either<TLeft, TNewRight>.OfLeft(_left);
+            }
+            return binder(_right);
+        }
+
+        public Either<TLeft, TNewRight> Map<TNewRight>(Func<TRight, TNewRight> mapper)
+        {
+            if (IsLeft())
+            {
+                return Either<TLeft, TNewRight>.OfLeft(_left);
+            }
+            return Either<TLeft, TNewRight>.OfRight(mapper(_right));
+        }
+
         private Either(TLeft left, TRight right, bool isRight)
         {
             _left = left;
