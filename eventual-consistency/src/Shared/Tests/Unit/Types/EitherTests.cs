@@ -2,7 +2,7 @@ using NUnit.Framework;
 using EventualConsistency.Shared.Types;
 using FluentAssertions;
 
-namespace EventualConsistency.Shared.Tests.Unit
+namespace EventualConsistency.Shared.Tests.Unit.Test
 {
     [TestFixture]
     public class EitherTests

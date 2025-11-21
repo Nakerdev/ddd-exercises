@@ -5,7 +5,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <RootNamespace>EventualConsistency.Shared.Tests.Unit</RootNamespace>
+    <RootNamespace>EventualConsistency.Shared.Tests.Unit.Types</RootNamespace>
     <AssemblyName>$(MSBuildProjectName)Tests</AssemblyName>
   </PropertyGroup>
 

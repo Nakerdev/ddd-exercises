@@ -2,7 +2,7 @@
 using EventualConsistency.Shared.Types;
 using FluentAssertions;
 
-namespace EventualConsistency.Shared.Tests.Unit
+namespace EventualConsistency.Shared.Tests.Unit.Types
 {
     [TestFixture]
     public class OptionalTests
