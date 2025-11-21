@@ -1,6 +1,7 @@
 using NUnit.Framework;
-using EventualConsistency.Shared.Types;
 using FluentAssertions;
+
+using EventualConsistency.Shared.Types;
 
 namespace EventualConsistency.Shared.Tests.Unit.Test
 {
