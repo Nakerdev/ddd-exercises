@@ -3,7 +3,7 @@ using EventualConsistency.Shared.Types;
 
 namespace EventualConsistency.AgileProjectManagement.Application
 {
-    public class CreateProjectUseCase
+    public sealed class CreateProjectUseCase
     {
         public void Execute(ProjectCreationCommand request)
         {

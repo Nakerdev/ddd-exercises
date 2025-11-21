@@ -1,6 +1,6 @@
 namespace EventualConsistency.Shared.Types
 {
-    public class Either<TLeft, TRight>
+    public sealed class Either<TLeft, TRight>
     {
         private readonly TLeft _left;
         private readonly TRight _right;

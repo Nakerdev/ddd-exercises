@@ -7,7 +7,7 @@ using EventualConsistency.Shared.Types;
 namespace EventualConsistency.AgileProjectManagement.Tests.Unit.Domain.Projects
 {
     [TestFixture]
-    public class ProjectIdTests
+    public sealed class ProjectIdTests
     {
         [Test]
         public void Creates_ProjectId()

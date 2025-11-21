@@ -6,7 +6,7 @@ using EventualConsistency.Shared.Types;
 namespace EventualConsistency.Shared.Tests.Unit.Types
 {
     [TestFixture]
-    public class OptionalTests
+    public sealed class OptionalTests
     {
         [Test]
         public void Creates_Optional_Type_With_A_Present_Value()

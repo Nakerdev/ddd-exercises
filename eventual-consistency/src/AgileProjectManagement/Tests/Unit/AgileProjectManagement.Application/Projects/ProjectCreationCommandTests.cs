@@ -7,7 +7,7 @@ using EventualConsistency.Shared.Types;
 namespace EventualConsistency.AgileProjectManagement.Tests.Unit.Application
 {
     [TestFixture]
-    public class ProjectCreationCommandTests
+    public sealed class ProjectCreationCommandTests
     {
         [Test]
         public void Creates_Command()

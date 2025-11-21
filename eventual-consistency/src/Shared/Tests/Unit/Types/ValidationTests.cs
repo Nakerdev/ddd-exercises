@@ -6,7 +6,7 @@ using EventualConsistency.Shared.Types;
 namespace EventualConsistency.Shared.Tests.Unit.Test
 {
     [TestFixture]
-    public class ValidationTests
+    public sealed class ValidationTests
     {
         [Test]
         public void Creates_Validation_Type_With_Valid_Value()

@@ -1,6 +1,6 @@
 ﻿namespace EventualConsistency.AgileProjectManagement.Domain.Projects
 {
-    public class Project
+    public sealed class Project
     {
         public ProjectId Id { get; private set; }
         public string Name { get; }

@@ -1,6 +1,6 @@
 ﻿namespace EventualConsistency.Shared.Types
 {
-    public class Optional<T>
+    public sealed class Optional<T>
     {
         private readonly T _value;
         private readonly bool _hasValue;

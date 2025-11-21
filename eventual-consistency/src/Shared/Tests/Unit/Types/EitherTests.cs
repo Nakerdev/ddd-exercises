@@ -6,7 +6,7 @@ using EventualConsistency.Shared.Types;
 namespace EventualConsistency.Shared.Tests.Unit.Test
 {
     [TestFixture]
-    public class EitherTests
+    public sealed class EitherTests
     {
         [Test]
         public void Creates_Either_Type_With_A_Left_Value()

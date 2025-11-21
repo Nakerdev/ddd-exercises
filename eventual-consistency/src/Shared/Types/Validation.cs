@@ -1,6 +1,6 @@
 namespace EventualConsistency.Shared.Types
 {
-    public class Validation<TError, TValue>
+    public sealed class Validation<TError, TValue>
     {
         private readonly List<TError> _errors;
         private readonly TValue _value;
