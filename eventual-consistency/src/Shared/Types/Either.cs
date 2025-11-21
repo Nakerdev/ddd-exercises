@@ -5,23 +5,6 @@ namespace EventualConsistency.Shared.Types
         private readonly TLeft _left;
         private readonly TRight _right;
         private readonly bool _isRight;
-        public TRight Right
-        {
-            get
-            {
-                if (IsLeft()) throw new InvalidOperationException("No right value present");
-                return _right;
-            }
-        }
-        public TLeft Left
-        {
-            get
-            {
-                if (IsRight()) throw new InvalidOperationException("No left value present");
-                return _left;
-            }
-        }
-        
 
         public static Either<TLeft, TRight> OfLeft(TLeft value) => new Either<TLeft, TRight>(value, default!, false);
         public static Either<TLeft, TRight> OfRight(TRight value) => new Either<TLeft, TRight>(default!, value, true);

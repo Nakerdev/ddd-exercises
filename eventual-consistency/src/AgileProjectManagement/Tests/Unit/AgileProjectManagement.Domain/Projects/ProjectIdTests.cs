@@ -3,7 +3,6 @@ using FluentAssertions;
 
 using EventualConsistency.AgileProjectManagement.Domain.Projects;
 using EventualConsistency.Shared.Types;
-using System.Security.Cryptography;
 
 namespace EventualConsistency.AgileProjectManagement.Tests.Unit.Domain.Projects
 {
@@ -18,9 +17,14 @@ namespace EventualConsistency.AgileProjectManagement.Tests.Unit.Domain.Projects
             var projectId = ProjectId.Create(guidString);
 
             projectId.IsRight().Should().BeTrue();
-            Guid.TryParse(guidString, out var guid);
-            projectId.Right.Value.Should().Be(guid);
-            projectId.Right.ToString().Should().Be(guidString);
+            projectId.Match(
+                onLeft: _ => Assert.Fail("Expected a ProjectId, but got an error."),
+                onRight: id => 
+                {
+                    Guid.TryParse(guidString, out var guid);
+                    id.Value.Should().Be(guid);
+                    id.Value.ToString().Should().Be(guidString);
+                });
         }
 
         [TestCase(null)]
@@ -31,7 +35,12 @@ namespace EventualConsistency.AgileProjectManagement.Tests.Unit.Domain.Projects
             var projectId = ProjectId.Create(value);
 
             projectId.IsLeft().Should().BeTrue();
-            projectId.Left.Should().Be(GenericValidationErrorType.Required);
+            projectId.Match(
+                onRight: _ => Assert.Fail("Expected a validation error, but got a ProjectId."),
+                onLeft: error => 
+                {
+                    error.Should().Be(GenericValidationErrorType.Required);
+                });
         }
 
         [Test]
@@ -40,7 +49,12 @@ namespace EventualConsistency.AgileProjectManagement.Tests.Unit.Domain.Projects
             var projectId = ProjectId.Create("invalid-guid");
 
             projectId.IsLeft().Should().BeTrue();
-            projectId.Left.Should().Be(GenericValidationErrorType.InvalidFormat);
+            projectId.Match(
+                onRight: _ => Assert.Fail("Expected a validation error, but got a ProjectId."),
+                onLeft: error => 
+                {
+                    error.Should().Be(GenericValidationErrorType.InvalidFormat);
+                });
         }
 
         [Test]
@@ -49,7 +63,17 @@ namespace EventualConsistency.AgileProjectManagement.Tests.Unit.Domain.Projects
             var projectId1 = ProjectId.Create("d290f1ee-6c54-4b01-90e6-d701748f0851");
             var projectId2 = ProjectId.Create("d290f1ee-6c54-4b01-90e6-d701748f0851");
 
-            projectId1.Right.Equals(projectId2.Right).Should().BeTrue();
+            projectId1.Match(
+                onLeft: _ => Assert.Fail("Expected a ProjectId, but got an error."),
+                onRight: id1 =>
+                {
+                    projectId2.Match(
+                        onLeft: _ => Assert.Fail("Expected a ProjectId, but got an error."),
+                        onRight: id2 =>
+                        {
+                            id1.Equals(id2).Should().BeTrue();
+                        });
+                });
         }
 
         [Test]
@@ -58,7 +82,17 @@ namespace EventualConsistency.AgileProjectManagement.Tests.Unit.Domain.Projects
             var projectId1 = ProjectId.Create("d290f1ee-6c54-4b01-90e6-d701748f0851");
             var projectId2 = ProjectId.Create("99dee64f-ed55-4d24-aaa7-af4d1c9c9db8");
 
-            projectId1.Right.Equals(projectId2.Right).Should().BeFalse();
+            projectId1.Match(
+                onLeft: _ => Assert.Fail("Expected a ProjectId, but got an error."),
+                onRight: id1 =>
+                {
+                    projectId2.Match(
+                        onLeft: _ => Assert.Fail("Expected a ProjectId, but got an error."),
+                        onRight: id2 =>
+                        {
+                            id1.Equals(id2).Should().BeFalse();
+                        });
+                });
         }
     }
 }

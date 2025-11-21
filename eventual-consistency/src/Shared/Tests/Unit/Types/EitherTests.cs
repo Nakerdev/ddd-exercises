@@ -57,26 +57,6 @@ namespace EventualConsistency.Shared.Tests.Unit.Test
         }
 
         [Test]
-        public void Prevents_Access_To_Right_Value_When_It_Is_Left()
-        {
-            var either = Either<string, int>.OfLeft("Error");
-            Assert.Throws<InvalidOperationException>(() =>
-            {
-                var value = either.Right;
-            });
-        }
-
-        [Test]
-        public void Prevents_Access_To_Left_Value_When_It_Is_Right()
-        {
-            var either = Either<string, int>.OfRight(42);
-            Assert.Throws<InvalidOperationException>(() =>
-            {
-                var value = either.Left;
-            });
-        }
-
-        [Test]
         public void Either_Types_With_Same_Left_Content_Are_Equals()
         {
             var either1 = Either<string, int>.OfLeft("Error");
@@ -129,6 +109,26 @@ namespace EventualConsistency.Shared.Tests.Unit.Test
             either1.Equals(either2).Should().BeFalse();
             (either1 == either2).Should().BeFalse();
             (either1 != either2).Should().BeTrue();
+        }
+
+        [Test]
+        public void Either_Does_Not_Expose_Left_Property_Publicly()
+        {
+            var leftProperty = typeof(Either<string, int>).GetProperty("Left");
+            var leftField = typeof(Either<string, int>).GetField("_left", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+
+            leftProperty.Should().BeNull("Left should not be exposed as a public property");
+            leftField.Should().NotBeNull("_left should exist as a private field");
+        }
+
+        [Test]
+        public void Either_Does_Not_Expose_Right_Property_Publicly()
+        {
+            var rightProperty = typeof(Either<string, int>).GetProperty("Right");
+            var rightField = typeof(Either<string, int>).GetField("_right", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+
+            rightProperty.Should().BeNull("Right should not be exposed as a public property");
+            rightField.Should().NotBeNull("_right should exist as a private field");
         }
     }
 }

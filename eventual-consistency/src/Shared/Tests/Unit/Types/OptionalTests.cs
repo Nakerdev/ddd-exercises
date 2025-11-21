@@ -78,5 +78,15 @@ namespace EventualConsistency.Shared.Tests.Unit.Types
             (optional1 != optional2).Should().BeTrue();
         }
 
+        [Test]
+        public void Optional_Does_Not_Expose_Its_Value_Publicly()
+        {
+            var valueProperty = typeof(Optional<string>).GetProperty("Value");
+            var valueField = typeof(Optional<string>).GetField("_value", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+
+            valueProperty.Should().BeNull("Value should not be exposed as a public property");
+            valueField.Should().NotBeNull("_value should exist as a private field");
+        }
+
     }
 } 
