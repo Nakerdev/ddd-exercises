@@ -1,0 +1,90 @@
+namespace EventualConsistency.Shared.Types
+{
+    public class Either<TLeft, TRight>
+    {
+        private readonly TLeft _left;
+        private readonly TRight _right;
+        private readonly bool _isRight;
+        public TRight Right
+        {
+            get
+            {
+                if (IsLeft()) throw new InvalidOperationException("No right value present");
+                return _right;
+            }
+        }
+        public TLeft Left
+        {
+            get
+            {
+                if (IsRight()) throw new InvalidOperationException("No left value present");
+                return _left;
+            }
+        }
+        
+
+        public static Either<TLeft, TRight> OfLeft(TLeft value) => new Either<TLeft, TRight>(value, default!, false);
+        public static Either<TLeft, TRight> OfRight(TRight value) => new Either<TLeft, TRight>(default!, value, true);
+
+        public bool IsRight() => _isRight;
+        public bool IsLeft() => !_isRight;
+
+        public void Match(Action<TLeft> onLeft, Action<TRight> onRight)
+        {
+            if (IsRight())
+            {
+                onRight(_right);
+            }
+            else
+            {
+                onLeft(_left);
+            }
+        }
+
+        private Either(TLeft left, TRight right, bool isRight)
+        {
+            _left = left;
+            _right = right;
+            _isRight = isRight;
+        }
+
+        public override bool Equals(object? obj)
+        {
+            if (obj is not Either<TLeft, TRight> other) return false;
+            if (_isRight != other._isRight) return false;
+
+            if (IsRight())
+            {
+                return EqualityComparer<TRight>.Default.Equals(_right, other._right);
+            }
+            else
+            {
+                return EqualityComparer<TLeft>.Default.Equals(_left, other._left);
+            }
+        }
+
+        public override int GetHashCode()
+        {
+            if (IsRight())
+            {
+                return _right?.GetHashCode() ?? 0;
+            }
+            else
+            {
+                return _left?.GetHashCode() ?? 0;
+            }
+        }
+
+        public static bool operator ==(Either<TLeft, TRight> first, Either<TLeft, TRight> second)
+        {
+            if (first is null && second is null) return true;
+            if (first is null || second is null) return false;
+            return first.Equals(second);
+        }
+
+        public static bool operator !=(Either<TLeft, TRight> first, Either<TLeft, TRight> second)
+        {
+            return !(first == second);
+        }
+    }
+}
