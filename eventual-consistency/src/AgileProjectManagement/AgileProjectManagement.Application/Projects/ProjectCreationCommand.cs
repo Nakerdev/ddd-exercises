@@ -3,12 +3,12 @@ using EventualConsistency.Shared.Types;
 
 namespace EventualConsistency.AgileProjectManagement.Application
 {
-    public class ProjectCreationRequest
+    public class ProjectCreationCommand
     {
-        public ProjectId Id {get; private set;}
-        public string Name {get; private set;}
+        public ProjectId Id { get; private set; }
+        public string Name { get; private set; }
 
-        public static Validation<GenericValidationError, ProjectCreationRequest> Create(
+        public static Validation<GenericValidationError, ProjectCreationCommand> Create(
             string? id,
             string? name)
         {
@@ -30,10 +30,10 @@ namespace EventualConsistency.AgileProjectManagement.Application
 
             if (validationErrors.Any()) return validationErrors;
 
-            return new ProjectCreationRequest(projectId.GetOrExeception(), name);
+            return new ProjectCreationCommand(projectId.GetOrExeception(), name!);
         }
 
-        private ProjectCreationRequest(ProjectId id, string name)
+        private ProjectCreationCommand(ProjectId id, string name)
         {
             Id = id;
             Name = name;
