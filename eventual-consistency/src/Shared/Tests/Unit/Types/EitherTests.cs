@@ -20,9 +20,33 @@ namespace EventualConsistency.Shared.Tests.Unit
         }
 
         [Test]
+        public void Creates_Either_Implicitly_Type_With_A_Left_Value()
+        {
+            Either<string, int> either = "Error";
+
+            either.IsLeft().Should().BeTrue();
+            either.IsRight().Should().BeFalse();
+            either.Match(
+                onLeft: value => value.Should().Be("Error"),
+                onRight: value => Assert.Fail("Expected a Left value, but got Right."));
+        }
+
+        [Test]
         public void Creates_Either_Type_With_A_Right_Value()
         {
             var either = Either<string, int>.OfRight(42);
+
+            either.IsRight().Should().BeTrue();
+            either.IsLeft().Should().BeFalse();
+            either.Match(
+                onLeft: value => Assert.Fail("Expected a Right value, but got Left."),
+                onRight: value => value.Should().Be(42));
+        }
+
+        [Test]
+        public void Creates_Either_Implicitly_Type_With_A_Right_Value()
+        {
+            Either<string, int> either = 42;
 
             either.IsRight().Should().BeTrue();
             either.IsLeft().Should().BeFalse();

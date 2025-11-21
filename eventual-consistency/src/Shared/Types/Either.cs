@@ -25,6 +25,8 @@ namespace EventualConsistency.Shared.Types
 
         public static Either<TLeft, TRight> OfLeft(TLeft value) => new Either<TLeft, TRight>(value, default!, false);
         public static Either<TLeft, TRight> OfRight(TRight value) => new Either<TLeft, TRight>(default!, value, true);
+        public static implicit operator Either<TLeft, TRight>(TRight right) => Either<TLeft, TRight>.OfRight(right);
+        public static implicit operator Either<TLeft, TRight>(TLeft left) => Either<TLeft, TRight>.OfLeft(left);
 
         public bool IsRight() => _isRight;
         public bool IsLeft() => !_isRight;

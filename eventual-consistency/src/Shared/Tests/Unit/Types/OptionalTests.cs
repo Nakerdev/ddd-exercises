@@ -20,6 +20,18 @@ namespace EventualConsistency.Shared.Tests.Unit
         }
 
         [Test]
+        public void Creates_Optional_Implicitly_Type_With_A_Present_Value()
+        {
+            Optional<string> optional = "TestValue";
+
+            optional.IsSome().Should().BeTrue();
+            optional.IsNone().Should().BeFalse();
+            optional.Match(
+                onSome: value => value.Should().Be("TestValue"),
+                onNone: () => Assert.Fail("Expected a value, but got None."));
+        }
+
+        [Test]
         public void Creates_Optional_Type_Implicitly_With_A_Present_Value()
         {
             Optional<string> optional = "TestValue";
