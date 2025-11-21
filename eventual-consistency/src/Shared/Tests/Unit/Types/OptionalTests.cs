@@ -57,16 +57,6 @@ namespace EventualConsistency.Shared.Tests.Unit.Types
         }
 
         [Test]
-        public void Prevents_Access_To_A_Value_When_It_Does_Not_Exist()
-        {
-            var optional = Optional<string>.None();
-            Assert.Throws<InvalidOperationException>(() =>
-            {
-                var value = optional.Value;
-            });
-        }
-
-        [Test]
         public void Optional_Types_With_Same_Content_Are_Equals()
         {
             var optional1 = Optional<string>.Some("Test");

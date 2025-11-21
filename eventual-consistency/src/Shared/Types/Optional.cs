@@ -4,15 +4,6 @@
     {
         private readonly T _value;
         private readonly bool _hasValue;
-        public T Value
-        {
-            get
-            {
-                if (!_hasValue) throw new InvalidOperationException("No value present");
-                return _value;
-            }
-        }
-        
 
         public static Optional<T> Some(T value) => new Optional<T>(value, true);
         public static Optional<T> None() => new Optional<T>(default!, false);
