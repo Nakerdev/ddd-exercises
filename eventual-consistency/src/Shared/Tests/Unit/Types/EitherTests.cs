@@ -112,6 +112,24 @@ namespace EventualConsistency.Shared.Tests.Unit.Test
         }
 
         [Test]
+        public void Gets_Right_Value()
+        {
+            Either<string, int> either = 12;
+            var rightValue = either.GetOrExeception();
+            rightValue.Should().Be(12);
+        }
+
+        [Test]
+        public void Getting_Right_Value_From_Left_Throws_Exception()
+        {
+            Either<string, int> either = "Error";
+
+            Action act = () => either.GetOrExeception();
+
+            act.Should().Throw<InvalidOperationException>();
+        }
+
+        [Test]
         public void Either_Does_Not_Expose_Left_Property_Publicly()
         {
             var leftProperty = typeof(Either<string, int>).GetProperty("Left");

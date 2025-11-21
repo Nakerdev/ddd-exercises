@@ -26,6 +26,23 @@ namespace EventualConsistency.Shared.Types
             }
         }
 
+        public void IfLeft(Action<TLeft> onLeft)
+        {
+            if (IsLeft())
+            {
+                onLeft(_left);
+            }
+        }
+
+        public TRight GetOrExeception()
+        {
+            if (IsRight())
+            {
+                return _right;
+            }
+            throw new InvalidOperationException("Either does not contain a Right value.");
+        }
+
         public Either<TLeft, TNewRight> Bind<TNewRight>(Func<TRight, Either<TLeft, TNewRight>> binder)
         {
             if (IsLeft())
