@@ -14,8 +14,9 @@ namespace EventualConsistency.AgileProjectManagement.Tests.Unit.Application
         {
             var id = "d290f1ee-6c54-4b01-90e6-d701748f0851";
             var name = "My Project";
+            var requestDiscussion = true;
 
-            var result = ProjectCreationCommand.Create(id, name);
+            var result = ProjectCreationCommand.Create(id, name, requestDiscussion);
 
             result.IsValid().Should().BeTrue();
             result.Match(
@@ -24,6 +25,7 @@ namespace EventualConsistency.AgileProjectManagement.Tests.Unit.Application
                 {
                     request.Id.Value.ToString().Should().Be(id);
                     request.Name.Should().Be(name);
+                    request.RequestDiscussion.Should().Be(requestDiscussion);
                 });
         }
 
@@ -34,7 +36,7 @@ namespace EventualConsistency.AgileProjectManagement.Tests.Unit.Application
         {
             var id = "d290f1ee-6c54-4b01-90e6-d701748f0851";
 
-            var result = ProjectCreationCommand.Create(id, name);
+            var result = ProjectCreationCommand.Create(id, name, requestDiscussion: false);
 
             result.IsInvalid().Should().BeTrue();
             result.Match(
@@ -49,7 +51,7 @@ namespace EventualConsistency.AgileProjectManagement.Tests.Unit.Application
 
         public void Does_Not_Create_Command_When_Project_Does_Not_Comply_Business_Rules()
         {
-            var result = ProjectCreationCommand.Create(id: "invalid-id", name: "My Project");
+            var result = ProjectCreationCommand.Create(id: "invalid-id", name: "My Project", requestDiscussion: false);
 
             result.IsInvalid().Should().BeTrue();
             result.Match(
@@ -64,7 +66,7 @@ namespace EventualConsistency.AgileProjectManagement.Tests.Unit.Application
         [Test]
         public void Accumulates_Validation_Errors()
         {
-            var result = ProjectCreationCommand.Create(id: "invalid-guid", name: "");
+            var result = ProjectCreationCommand.Create(id: "invalid-guid", name: "", requestDiscussion: false);
 
             result.IsInvalid().Should().BeTrue();
             result.Match(
